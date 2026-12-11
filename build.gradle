@@ -16,7 +16,7 @@ plugins {
 
 apply plugin: 'org.spongepowered.mixin'
 
-version = '1.0.2-1.19'
+version = '1.0.3-1.19'
 group = 'net.celsiusqc.create_blue_skies_compat' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 archivesBaseName = 'create_blue_skies_compat'
 
