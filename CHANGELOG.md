@@ -1,3 +1,7 @@
+# 1.1.1 (1.20.1)
+
+- New textures for the five crushed ores (aquite, charoite, falsite, horizonite, ventium). No gameplay changes. Existing worlds are safe.
+
 # 1.1.0 (1.20.1)
 
 - Updated to Forge 47.4.22 (latest 1.20.1)
