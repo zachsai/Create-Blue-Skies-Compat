@@ -3,3 +3,10 @@
 /build/
 /build/classes/java/main/
 /libs
+# IDE, run and OS files
+.idea/
+*.iml
+out/
+run/
+runs/
+.DS_Store
