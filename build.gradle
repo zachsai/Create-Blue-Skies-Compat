@@ -154,7 +154,7 @@ dependencies {
 
     // Compile and dev runtime only. None of these are bundled into our jar.
     implementation fg.deobf("curse.maven:create-${create_curseforge_id}:${create_curseforge_file_id}")
-    runtimeOnly fg.deobf("curse.maven:flywheel-${flywheel_curseforge_id}:${flywheel_curseforge_file_id}")
+    // Create 0.5.1 for 1.18.2 already contains the Flywheel version it needs (0.6.11), so Flywheel is not listed here.
     implementation fg.deobf("curse.maven:blue-skies-${blue_skies_curseforge_id}:${blue_skies_curseforge_file_id}")
     runtimeOnly fg.deobf("curse.maven:structure-gel-api-${structure_gel_curseforge_id}:${structure_gel_curseforge_file_id}")
 }
