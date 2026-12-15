@@ -167,7 +167,7 @@ jar {
                 "Specification-Vendor"    : "celsiusqc",
                 "Specification-Version"   : mod_version,
                 "Implementation-Title"    : project.name,
-                "Implementation-Version"  : project.jar.archiveVersion,
+                "Implementation-Version"  : mod_version,
                 "Implementation-Vendor"   : "celsiusqc",
                 "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])

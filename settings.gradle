@@ -7,3 +7,5 @@ pluginManagement {
         }
     }
 }
+
+rootProject.name = 'create_blue_skies_compat'
