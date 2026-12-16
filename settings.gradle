@@ -5,16 +5,7 @@ pluginManagement {
             name 'MinecraftForge'
             url 'https://maven.minecraftforge.net/'
         }
-        maven {
-            name 'ParchmentMC'
-            url 'https://maven.parchmentmc.org'
-        }
-    }
-    resolutionStrategy {
-        eachPlugin {
-            if (requested.id.toString() == 'org.spongepowered.mixin') {
-                useModule("org.spongepowered:mixingradle:${requested.version}")
-            }
-        }
     }
 }
+
+rootProject.name = 'create_blue_skies_compat'

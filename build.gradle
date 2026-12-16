@@ -1,12 +1,3 @@
-buildscript {
-    repositories {
-        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
-        mavenCentral()
-    }
-    dependencies {
-        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
-    }
-}
 plugins {
     id 'eclipse'
     id 'maven-publish'
@@ -14,11 +5,9 @@ plugins {
     id 'net.darkhax.curseforgegradle' version '1.1.18'
 }
 
-apply plugin: 'org.spongepowered.mixin'
-
-version = '1.0.3-1.19'
+version = "forge-${mc_version}-${mod_version}"
 group = 'net.celsiusqc.create_blue_skies_compat' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
-archivesBaseName = 'create_blue_skies_compat'
+archivesBaseName = modid
 
 // Mojang ships Java 17 to end users in 1.18+, so your mod should target Java 17.
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -38,7 +27,7 @@ minecraft {
     //
     // Use non-default mappings at your own risk. They may not always work.
     // Simply re-run your setup task after changing the mappings to update your workspace.
-    mappings channel: 'official', version: '1.19.2'
+    mappings channel: 'official', version: mc_version
 
     // accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg') // Currently, this location cannot be changed from the default.
 
@@ -54,6 +43,10 @@ minecraft {
             // "REGISTRIES": For firing of registry events.
             // "REGISTRYDUMP": For getting the contents of all registries.
             property 'forge.logging.markers', 'REGISTRIES'
+
+            // Lets dependency mods that use mixins (Create, Flywheel, Blue Skies) start in the dev environment.
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
 
             // Recommended logging level for the console
             // You can set various levels here.
@@ -75,6 +68,10 @@ minecraft {
 
             property 'forge.logging.markers', 'REGISTRIES'
 
+            // Lets dependency mods that use mixins (Create, Flywheel, Blue Skies) start in the dev environment.
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+
             property 'forge.logging.console.level', 'debug'
 
             property 'forge.enabledGameTestNamespaces', 'create_blue_skies_compat'
@@ -94,6 +91,10 @@ minecraft {
 
             property 'forge.logging.markers', 'REGISTRIES'
 
+            // Lets dependency mods that use mixins (Create, Flywheel, Blue Skies) start in the dev environment.
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+
             property 'forge.logging.console.level', 'debug'
 
             property 'forge.enabledGameTestNamespaces', 'create_blue_skies_compat'
@@ -109,6 +110,10 @@ minecraft {
             workingDirectory project.file('run')
 
             property 'forge.logging.markers', 'REGISTRIES'
+
+            // Lets dependency mods that use mixins (Create, Flywheel, Blue Skies) start in the dev environment.
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
 
             property 'forge.logging.console.level', 'debug'
 
@@ -130,17 +135,9 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 repositories {
     // Put repositories for dependencies here
     // ForgeGradle automatically adds the Forge maven and Maven Central for you
-    maven { url "https://www.cursemaven.com" }
     maven {
-        name "Modding Legacy Maven"
-        url "https://maven.moddinglegacy.com/maven"
-    }
-    maven {
-            name = 'tterrag maven'
-            url = 'https://maven.tterrag.com/'
-    }
-    flatDir {
-        dir 'libs'
+        url "https://www.cursemaven.com"
+        content { includeGroup "curse.maven" }
     }
 
     // If you have mod jar dependencies in ./libs, you can declare them as a repository like so:
@@ -153,11 +150,13 @@ dependencies {
     // Specify the version of Minecraft to use. If this is any group other than 'net.minecraft', it is assumed
     // that the dep is a ForgeGradle 'patcher' dependency, and its patches will be applied.
     // The userdev artifact is a special name and will get all sorts of transformations applied to it.
-    minecraft 'net.minecraftforge:forge:1.19.2-43.2.2'
-    implementation fg.deobf("blank:blue_skies:1.19.2-1.3.20")
-    implementation fg.deobf("com.legacy:structure-gel:1.19.2-2.7.2")
-    implementation fg.deobf("blank:create:1.19.2-0.5.0.i")
-    implementation fg.deobf("blank:jei:1.19.2-forge-11.6.0.1015")
+    minecraft "net.minecraftforge:forge:${mc_version}-${forge_version}"
+
+    // Compile and dev runtime only. None of these are bundled into our jar.
+    implementation fg.deobf("curse.maven:create-${create_curseforge_id}:${create_curseforge_file_id}")
+    // Create 0.5.1 for 1.18.2 already contains the Flywheel version it needs (0.6.11), so Flywheel is not listed here.
+    implementation fg.deobf("curse.maven:blue-skies-${blue_skies_curseforge_id}:${blue_skies_curseforge_file_id}")
+    runtimeOnly fg.deobf("curse.maven:structure-gel-api-${structure_gel_curseforge_id}:${structure_gel_curseforge_file_id}")
 }
 
 // Example for how to get properties into the manifest for reading at runtime.
@@ -165,11 +164,11 @@ jar {
     manifest {
         attributes([
                 "Specification-Title"     : "create_blue_skies_compat",
-                "Specification-Vendor"    : "create_blue_skies_compatsareus",
-                "Specification-Version"   : "1.0.1", // We are version 1 of ourselves
+                "Specification-Vendor"    : "celsiusqc",
+                "Specification-Version"   : mod_version,
                 "Implementation-Title"    : project.name,
-                "Implementation-Version"  : project.jar.archiveVersion,
-                "Implementation-Vendor"   : "create_blue_skies_compatsareus",
+                "Implementation-Version"  : mod_version,
+                "Implementation-Vendor"   : "celsiusqc",
                 "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
     }
@@ -208,7 +207,7 @@ tasks.register('publishCurseForge', net.darkhax.curseforgegradle.TaskPublishCurs
     mainFile.changelog = file('CHANGELOG.md').exists() ? file('CHANGELOG.md').text : 'See GitHub for changes.'
     mainFile.changelogType = 'markdown'
     mainFile.addModLoader('Forge')
-    mainFile.addGameVersion('1.19.2')
+    mainFile.addGameVersion(mc_version)
     mainFile.addJavaVersion('Java 17')
     mainFile.addGameVersion('Client')
     mainFile.addGameVersion('Server')

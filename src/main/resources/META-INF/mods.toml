@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[43,)"
+loaderVersion="[40,)"
 license="All Rights Reserved"
 [[mods]]
 modId="create_blue_skies_compat"
@@ -11,31 +11,30 @@ description='''Compat recipes and items between Create and Blue Skies'''
 [[dependencies.create_blue_skies_compat]]
     modId="forge"
     mandatory=true
-    versionRange="[43,)"
+    versionRange="[40,)"
     ordering="NONE"
     side="BOTH"
 [[dependencies.create_blue_skies_compat]]
     modId="minecraft"
     mandatory=true
-    versionRange="[1.19.2,1.20)"
+    versionRange="[1.18.2,1.19)"
     ordering="NONE"
     side="BOTH"
 [[dependencies.create_blue_skies_compat]]
-modId="create"
-mandatory=true
-versionRange="[0.5.0.i,)"
-ordering="NONE"
-side="BOTH"
+    modId="create"
+    mandatory=true
+    versionRange="[0.5.1.f,)"
+    ordering="NONE"
+    side="BOTH"
 [[dependencies.create_blue_skies_compat]]
-modId="blue_skies"
-mandatory=true
-versionRange="[1.3.20,)"
-ordering="NONE"
-side="BOTH"
+    modId="blue_skies"
+    mandatory=true
+    versionRange="[1.3.12,)"
+    ordering="NONE"
+    side="BOTH"
 [[dependencies.create_blue_skies_compat]]
-modId="jei"
-mandatory=false
-versionRange="[1.19.2-forge-11.6.0.1015,)"
-ordering="NONE"
-side="BOTH"
-
+    modId="jei"
+    mandatory=false
+    versionRange="[10,)"
+    ordering="NONE"
+    side="BOTH"

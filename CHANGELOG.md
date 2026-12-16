@@ -1,9 +1,5 @@
-# 1.0.3 (1.19.2)
+# 1.0.0 (1.18.2)
 
-- New textures for the five crushed ores (aquite, charoite, falsite, horizonite, ventium). No gameplay changes. Existing worlds are safe.
-
-# 1.0.2 (1.19.2)
-
-- Maintenance release: no gameplay changes
-- Cleaned up mod metadata (description was MDK placeholder text)
-- Added CurseForge publishing via Gradle and GitHub Actions
+- First release for Minecraft 1.18.2 Forge.
+- Same items and recipes as the 1.19.2 version: crushed ores and sheets for Blue Skies materials, with Create crushing, pressing and washing, plus furnace and blast furnace smelting for every crushed ore.
+- Needs Create 0.5.1 and Blue Skies 1.3.12 or newer for 1.18.2.
